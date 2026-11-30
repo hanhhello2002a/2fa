@@ -1,297 +1,465 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hệ thống đang bảo trì | Vui lòng quay lại sau</title>
-    <!-- Tải Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Font Inter từ Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    animation: {
-                        'spin-slow': 'spin 8s linear infinite',
-                        'spin-reverse-slow': 'spin-reverse 10s linear infinite',
-                        'pulse-subtle': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-                    },
-                    keyframes: {
-                        'spin-reverse': {
-                            '0%': { transform: 'rotate(360deg)' },
-                            '100%': { transform: 'rotate(0deg)' },
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        /* Hiệu ứng sọc chéo chuyển động nhẹ cho thanh tiến trình */
-        @keyframes progress-stripes {
-            0% { background-position: 1rem 0; }
-            100% { background-position: 0 0; }
-        }
-        .progress-bar-striped {
-            background-image: linear-gradient(
-                45deg,
-                rgba(255, 255, 255, 0.15) 25%,
-                transparent 25%,
-                transparent 50%,
-                rgba(255, 255, 255, 0.15) 50%,
-                rgba(255, 255, 255, 0.15) 75%,
-                transparent 75%,
-                transparent
-            );
-            background-size: 1rem 1rem;
-            animation: progress-stripes 1s linear infinite;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<!-- 🟦 SEO CHUẨN -->
+<title>2fa.mom – Tạo mã 2FA, Sub YouTube, Thuê Số OTP, Xác minh & Kháng Kênh</title>
+<meta name="description" content="2fa.mom – Công cụ tạo mã 2FA trực tuyến và dịch vụ Sub YouTube, Thuê Số Nhận OTP, Xác minh & Kháng dòng 3 kênh YouTube tỉ lệ 100% – tốc độ 1k/ngày, giá chỉ 450K.">
+<link rel="canonical" href="https://2fa.mom/">
+<meta name="robots" content="index,follow">
+
+<!-- 🟩 OPEN GRAPH / ZALO / FACEBOOK -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://2fa.mom/">
+<meta property="og:site_name" content="2fa.mom">
+<meta property="og:title" content="2fa.mom – Tạo mã 2FA, Sub YouTube, Thuê Số OTP, Xác minh & Kháng Kênh">
+<meta property="og:description" content="Công cụ tạo mã 2FA trực tuyến cùng các dịch vụ hỗ trợ YouTube: Sub YouTube, Thuê Số OTP, Xác minh & Kháng dòng 3 kênh YouTube 100%.">
+<meta property="og:image" content="https://2fa.mom/og-image.jpg">
+<meta property="og:locale" content="vi_VN">
+
+<!-- 🐦 TWITTER -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2fa.mom – Tạo mã 2FA, Sub YouTube, Thuê Số OTP">
+<meta name="twitter:description" content="Công cụ tạo mã 2FA trực tuyến, Sub YouTube tốc độ 1k/ngày – chỉ 450K. Thuê Số OTP – 1.8K/Số. Xác minh & Kháng dòng 3 kênh YouTube 100%.">
+<meta name="twitter:image" content="https://2fa.mom/og-image.jpg">
+
+<!-- 🧠 SCHEMA GIÚP GOOGLE HIỂU NỘI DUNG -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "2fa.mom",
+  "url": "https://2fa.mom/",
+  "description": "2fa.mom – Công cụ tạo mã 2FA và các dịch vụ hỗ trợ YouTube như Sub, OTP, Xác minh kênh.",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://2fa.mom/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+
+<!-- 🟨 FAVICON SVG -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%233b82f6'/%3E%3Cstop offset='1' stop-color='%231e40af'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M32 4 L52 12 V28 C52 42 41.3 54.6 32 59 C22.7 54.6 12 42 12 28 V12 Z'/%3E%3Ctext x='32' y='38' text-anchor='middle' font-family='Arial' font-size='18' font-weight='700' fill='white'%3E2FA%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#2563eb">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Roboto+Mono&display=swap" rel="stylesheet">
+
+<!-- 🎨 TOÀN BỘ CSS -->
+<style>
+:root {
+  --bg:#ffffff;
+  --text:#0f172a;
+  --nav-bg:#f5f5f5;
+  --nav-border:#d1d5db;
+  --blue:#2563eb;
+  --gray:#f1f5f9;
+}
+[data-theme="dark"] {
+  --bg:#0f172a;
+  --text:#f8fafc;
+  --nav-bg:#1e293b;
+  --nav-border:#334155;
+  --blue:#60a5fa;
+  --gray:#1e293b;
+}
+
+body {
+  margin:0;
+  font-family:'Inter',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  transition:background .3s,color .3s;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:45px;
+  border-bottom:1px solid var(--nav-border);
+  background:var(--nav-bg);
+  padding:14px 25px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.03);
+  position:relative;
+  z-index:1001;
+}
+.nav-logo {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-weight:700;
+  font-size:20px;
+  color:var(--blue);
+  text-decoration:none;
+}
+.logo-2fa { width:26px;height:26px;display:block; }
+
+/* ===== NÚT ===== */
+.nav-btn-wrapper { position:relative;display:inline-block; }
+.nav-btn {
+  background:none;
+  border:none;
+  font-weight:600;
+  font-size:15px;
+  cursor:pointer;
+  color:var(--text);
+  text-decoration:none;
+  transition:color .25s ease, transform .25s ease;
+}
+.nav-btn:hover { color:var(--blue); transform:translateY(-1px); }
+
+.price-badge {
+  position:absolute;
+  top:-10px;
+  right:-20px;
+  font-size:10px;
+  font-weight:700;
+  padding:2px 6px;
+  border-radius:4px;
+  color:#fff;
+  animation:blink 1.5s infinite ease-in-out, glow 2s infinite alternate;
+  box-shadow:0 0 5px rgba(0,0,0,0.2);
+}
+.price-blue  { background:#3b82f6; }
+.price-green { background:#10b981; }
+.price-red   { background:#ef4444; }
+
+@keyframes blink {
+  0%,100% { opacity:1; transform:translateY(0); }
+  50%     { opacity:0.7; transform:translateY(-2px); }
+}
+@keyframes glow {
+  0%,100% { box-shadow:0 0 5px rgba(255,255,255,0.4); }
+  50%     { box-shadow:0 0 10px rgba(255,255,255,0.9); }
+}
+
+/* ===== ICON GIAO DIỆN ===== */
+.theme-toggle {
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  border:2px solid var(--nav-border);
+  background:var(--nav-bg);
+  color:var(--text);
+  font-size:18px;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:all .25s ease;
+}
+.theme-toggle:hover {
+  background:var(--gray);
+  color:var(--blue);
+  transform:scale(1.1);
+  box-shadow:0 0 6px rgba(37,99,235,0.25);
+}
+
+/* ===== MOBILE ===== */
+.mobile-controls {
+  display:none;
+  position:absolute;
+  right:16px;
+  top:10px;
+  align-items:center;
+  gap:10px;
+}
+.theme-toggle-circle {
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  border:2px solid var(--nav-border);
+  background:var(--nav-bg);
+  color:var(--text);
+  font-size:18px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  transition:all .25s ease;
+}
+.theme-toggle-circle:hover { background:var(--gray); transform:scale(1.1); }
+.menu-btn-text {
+  background:var(--blue);
+  color:#fff;
+  border:none;
+  border-radius:8px;
+  padding:8px 14px;
+  font-weight:600;
+  font-size:14px;
+  cursor:pointer;
+  transition:all .25s ease;
+  box-shadow:0 2px 6px rgba(37,99,235,0.3);
+}
+.menu-btn-text:hover { background:#1e40af; transform:translateY(-2px); }
+
+.mobile-menu {
+  position:fixed;
+  top:-100%;
+  left:0;
+  width:100%;
+  background:var(--nav-bg);
+  box-shadow:0 4px 10px rgba(0,0,0,0.1);
+  border-bottom:1px solid var(--nav-border);
+  text-align:center;
+  transition:top 0.3s ease;
+  z-index:1000;
+}
+.mobile-menu.active { top:0; }
+.mobile-menu a {
+  display:block;
+  padding:16px;
+  text-decoration:none;
+  color:var(--text);
+  font-weight:600;
+  border-bottom:1px solid var(--nav-border);
+}
+.mobile-menu a:hover { background:var(--gray); color:var(--blue); }
+.menu-overlay {
+  display:none;
+  position:fixed;
+  top:0;left:0;width:100%;height:100%;
+  background:rgba(0,0,0,0.4);
+  z-index:999;
+}
+.menu-overlay.active { display:block; }
+
+/* ===== MAIN ===== */
+.container{max-width:850px;margin:40px auto;padding:0 20px;}
+label{display:block;margin-bottom:8px;font-weight:500;font-size:15px;text-align:left;color:var(--text);}
+.textarea-wrapper{position:relative;width:100%;}
+textarea{
+  width:100%;
+  min-height:120px;
+  border:1px solid #cbd5e1;
+  border-radius:6px;
+  padding:14px;
+  font-family:'Roboto Mono',monospace;
+  font-size:15px;
+  background:#fff;
+  transition:all .3s;
+}
+[data-theme="dark"] textarea{background:#1e293b;border-color:#334155;color:#f8fafc;}
+.paste-btn{
+  position:absolute;
+  top:6px;
+  right:-12px;
+  background:var(--blue);
+  color:white;
+  border:none;
+  border-radius:8px;
+  padding:8px 20px;
+  font-size:15px;
+  font-weight:700;
+  cursor:pointer;
+  transition:background .25s ease,transform .1s ease;
+  box-shadow:0 2px 6px rgba(0,0,0,0.15);
+}
+.paste-btn:hover{background:#1e40af;transform:scale(1.08);}
+
+/* ===== 2FA ITEM ===== */
+.result-container{margin-top:24px;}
+.result-item{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  background:var(--gray);
+  border:1px solid #e2e8f0;
+  border-radius:8px;
+  padding:10px 16px;
+  margin-bottom:10px;
+  font-family:'Roboto Mono',monospace;
+}
+.key-box{
+  flex:3.2;
+  background:white;
+  padding:8px 10px;
+  border-radius:6px;
+  border:1px solid #e5e7eb;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+[data-theme="dark"] .key-box{background:#0f172a;color:#f1f5f9;border-color:#334155;}
+.time-box{flex:0.8;display:flex;align-items:center;gap:4px;color:#f97316;font-weight:600;font-size:18px;justify-content:center;}
+.code-value{flex:1.2;font-size:22px;font-weight:700;color:var(--blue);text-align:center;}
+.copy-btn{
+  flex:0.6;
+  background:linear-gradient(135deg,#3b82f6,#2563eb);
+  color:#fff;
+  border:none;
+  border-radius:8px;
+  padding:8px 14px;
+  font-size:14px;
+  font-weight:600;
+  cursor:pointer;
+  transition:all 0.25s ease;
+  box-shadow:0 3px 8px rgba(37,99,235,0.25);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+}
+.copy-btn:hover {
+  background:linear-gradient(135deg,#2563eb,#1e40af);
+  transform:translateY(-2px);
+  box-shadow:0 4px 10px rgba(37,99,235,0.35);
+}
+.copy-btn.copied {
+  background:linear-gradient(135deg,#10b981,#059669);
+  box-shadow:0 3px 8px rgba(16,185,129,0.35);
+}
+
+/* ===== Responsive ===== */
+@media(max-width:768px){
+  .navbar{justify-content:flex-start;gap:10px;padding:14px 20px;}
+  .nav-btn-wrapper,.theme-toggle{display:none;}
+  .mobile-controls{display:flex;}
+}
+</style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col justify-center items-center p-4 sm:p-6 selection:bg-blue-100 selection:text-blue-700 relative overflow-x-hidden">
+<body>
 
-    <!-- Họa tiết nền trang trí tối giản -->
-    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
-        <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-blue-100/60 blur-3xl"></div>
-        <div class="absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-indigo-100/60 blur-3xl"></div>
-    </div>
+<h1 style="position:absolute;left:-9999px;">2fa.mom – Tạo mã 2FA, Sub YouTube, Thuê Số OTP, Xác minh & Kháng Kênh</h1>
 
-    <!-- Container chính -->
-    <main class="w-full max-w-xl bg-white/90 backdrop-blur-md rounded-3xl shadow-xl shadow-slate-200/60 border border-slate-100 p-6 sm:p-10 text-center transition-all">
-        
-        <!-- Khu vực biểu tượng bánh răng chuyển động -->
-        <div class="relative w-24 h-24 mx-auto mb-6 flex items-center justify-center">
-            <!-- Vòng tròn nền phát sáng nhẹ -->
-            <div class="absolute inset-0 bg-blue-50 rounded-full animate-pulse-subtle"></div>
-            
-            <!-- Bánh răng lớn (Xoay thuận) -->
-            <svg class="w-14 h-14 text-blue-600 animate-spin-slow relative z-10 -ml-3 -mt-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
-                <circle cx="12" cy="12" r="3"/>
-            </svg>
+<!-- ===== NAVBAR ===== -->
+<div class="navbar">
+  <a href="https://2fa.mom" class="nav-logo">
+    <svg class="logo-2fa" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+      <defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#1e40af"/></linearGradient></defs>
+      <path fill="url(#g2)" d="M32 4 52 12v16c0 14-10.7 26.6-20 31-9.3-4.4-20-17-20-31V12l20-8z"/>
+      <text x="32" y="38" text-anchor="middle" font-family="Inter, Arial" font-size="18" font-weight="800" fill="#fff">2FA</text>
+    </svg> 2fa.mom
+  </a>
+  <div class="nav-btn-wrapper"><a href="https://hanhsub.com" target="_blank" class="nav-btn">Sub YouTube không tụt </a><div class="price-badge price-blue">new</div></div>
+  <div class="nav-btn-wrapper"><a href="https://hotp.vn" target="_blank" class="nav-btn">Thuê Số Nhận OTP</a><div class="price-badge price-green">1.8K / Số</div></div>
+  <div class="nav-btn-wrapper"><a href="https://zalo.me/0877750444" target="_blank" class="nav-btn">Xác minh & kháng dòng 3 kênh YouTube 100%</a><div class="price-badge price-red">30K / Kênh</div></div>
+  <button class="theme-toggle" id="themeToggle">🌙</button>
+  <div class="mobile-controls"><button class="theme-toggle-circle" id="themeToggleMobile">🌙</button><button class="menu-btn-text" id="menuBtn">Xem thêm dịch vụ</button></div>
+</div>
 
-            <!-- Bánh răng nhỏ (Xoay ngược) -->
-            <svg class="w-9 h-9 text-indigo-500 animate-spin-reverse-slow relative z-10 -ml-2 mt-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
-                <circle cx="12" cy="12" r="3"/>
-            </svg>
-        </div>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="/">Trang chủ</a>
+  <a href="https://hanhsub.com" target="_blank">Sub YouTube không tụt </a>
+  <a href="https://hotp.vn" target="_blank">Thuê Số Nhận OTP – Dùng cho mọi dịch vụ</a>
+  <a href="https://zalo.me/0877750444" target="_blank">Xác minh & kháng dòng 3 kênh YouTube 100%</a>
+</div>
+<div class="menu-overlay" id="overlay"></div>
 
-        <!-- Nhãn trạng thái -->
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-50 border border-amber-200/80 text-amber-700 text-xs font-semibold tracking-wide uppercase mb-4">
-            <span class="w-2 h-2 rounded-full bg-amber-500 animate-ping"></span>
-            <span>Nâng cấp định kỳ</span>
-        </div>
+<!-- ===== MAIN ===== -->
+<div class="container">
+  <label>Nhập hoặc dán key 2FA (mỗi dòng 1 key)</label>
+  <div class="textarea-wrapper">
+    <textarea id="secret" placeholder="Dán key vào đây để tự hiển thị mã..."></textarea>
+    <button class="paste-btn" id="pasteBtn">Dán</button>
+  </div>
+  <div id="results" class="result-container" style="display:none"></div>
+</div>
 
-        <!-- Tiêu đề nổi bật -->
-        <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-3">
-            Hệ thống đang bảo trì
-        </h1>
+<script>
+const $=id=>document.getElementById(id);
+const menuBtn=$('menuBtn'),mobileMenu=$('mobileMenu'),overlay=$('overlay');
+menuBtn.onclick=()=>{menuBtn.classList.toggle('active');mobileMenu.classList.toggle('active');overlay.classList.toggle('active');};
+overlay.onclick=()=>{menuBtn.classList.remove('active');mobileMenu.classList.remove('active');overlay.classList.remove('active');};
 
-        <!-- Mô tả ngắn gọn -->
-        <p class="text-slate-600 text-sm sm:text-base leading-relaxed max-w-md mx-auto mb-8">
-            Chúng tôi đang tiến hành nâng cấp hạ tầng kỹ thuật và tối ưu hóa hiệu năng để mang lại trải nghiệm mượt mà, ổn định hơn cho bạn. Xin lỗi vì sự bất tiện này!
-        </p>
+function toggleTheme(){
+  const html=document.documentElement;
+  const dark=html.getAttribute('data-theme')==='dark';
+  html.setAttribute('data-theme',dark?'light':'dark');
+  $('themeToggle').textContent=dark?'🌙':'🌞';
+  $('themeToggleMobile').textContent=dark?'🌙':'🌞';
+}
+$('themeToggle').onclick=toggleTheme;
+$('themeToggleMobile').onclick=toggleTheme;
 
-        <!-- Thanh tiến trình (Progress Bar) -->
-        <div class="mb-8 text-left bg-slate-50 p-4 rounded-2xl border border-slate-100">
-            <div class="flex justify-between items-center mb-2">
-                <span class="text-xs font-semibold text-slate-600 uppercase tracking-wider">Tiến độ hoàn thành</span>
-                <span id="progress-text" class="text-sm font-bold text-blue-600">75%</span>
-            </div>
-            <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden">
-                <div id="progress-bar" class="h-full bg-gradient-to-r from-blue-600 to-indigo-600 rounded-full progress-bar-striped transition-all duration-700 ease-out" style="width: 75%;"></div>
-            </div>
-            <p id="status-step" class="text-xs text-slate-500 mt-2 flex items-center gap-1.5">
-                <svg class="w-3.5 h-3.5 text-blue-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-                </svg>
-                <span>Đang đồng bộ dữ liệu và kiểm tra bảo mật hệ thống...</span>
-            </p>
-        </div>
+$('pasteBtn').onclick=async()=>{
+  try{
+    const text=await navigator.clipboard.readText();
+    if(text){$('secret').value=text;$('secret').dispatchEvent(new Event('input'));}
+    else alert("Clipboard trống!");
+  }catch{alert("Trình duyệt không cho phép dán tự động.");}
+};
 
-        <!-- Đồng hồ đếm ngược -->
-        <div class="mb-8">
-            <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">
-                Thời gian dự kiến hoàn tất
-            </p>
-            <div id="countdown-container" class="grid grid-cols-4 gap-2 sm:gap-4 max-w-sm mx-auto">
-                <div class="bg-slate-900 text-white rounded-2xl p-3 sm:p-4 shadow-sm">
-                    <div id="cd-days" class="text-xl sm:text-2xl font-bold tabular-nums">00</div>
-                    <div class="text-[11px] text-slate-400 font-medium mt-0.5">Ngày</div>
-                </div>
-                <div class="bg-slate-900 text-white rounded-2xl p-3 sm:p-4 shadow-sm">
-                    <div id="cd-hours" class="text-xl sm:text-2xl font-bold tabular-nums">02</div>
-                    <div class="text-[11px] text-slate-400 font-medium mt-0.5">Giờ</div>
-                </div>
-                <div class="bg-slate-900 text-white rounded-2xl p-3 sm:p-4 shadow-sm">
-                    <div id="cd-minutes" class="text-xl sm:text-2xl font-bold tabular-nums">30</div>
-                    <div class="text-[11px] text-slate-400 font-medium mt-0.5">Phút</div>
-                </div>
-                <div class="bg-slate-900 text-white rounded-2xl p-3 sm:p-4 shadow-sm">
-                    <div id="cd-seconds" class="text-xl sm:text-2xl font-bold tabular-nums text-blue-400">00</div>
-                    <div class="text-[11px] text-slate-400 font-medium mt-0.5">Giây</div>
-                </div>
-            </div>
-            <!-- Thông báo hiển thị khi hết giờ đếm ngược -->
-            <div id="countdown-finished" class="hidden bg-emerald-50 border border-emerald-200 text-emerald-700 rounded-2xl p-4 text-sm font-medium">
-                Quá trình bảo trì đã hoàn tất! Vui lòng nhấn nút tải lại trang bên dưới.
-            </div>
-        </div>
+const results=$('results');let timers=[];
+function base32Decode(str){
+  const alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+  let bits="",output=[];
+  str=str.toUpperCase().replace(/[^A-Z2-7]/g,"");
+  for(const c of str){
+    const val=alphabet.indexOf(c);
+    if(val>=0) bits+=val.toString(2).padStart(5,"0");
+  }
+  for(let i=0;i+8<=bits.length;i+=8)
+    output.push(parseInt(bits.slice(i,i+8),2));
+  return new Uint8Array(output);
+}
+async function hmacSha1(keyBytes,msgBytes){
+  const cryptoKey=await crypto.subtle.importKey("raw",keyBytes,{name:"HMAC",hash:"SHA-1"},false,["sign"]);
+  const sig=await crypto.subtle.sign("HMAC",cryptoKey,msgBytes);
+  return new Uint8Array(sig);
+}
+function intToBytes(num){
+  const buf=new ArrayBuffer(8);
+  const view=new DataView(buf);
+  view.setUint32(4,num);
+  return new Uint8Array(buf);
+}
+function dynamicTruncate(hmacResult){
+  const offset=hmacResult[hmacResult.length-1]&0xf;
+  return ((hmacResult[offset]&0x7f)<<24)|
+         ((hmacResult[offset+1]&0xff)<<16)|
+         ((hmacResult[offset+2]&0xff)<<8)|
+         (hmacResult[offset+3]&0xff);
+}
+async function generateTOTP(secret){
+  const key=base32Decode(secret);
+  if(!key.length) throw new Error("Key lỗi");
+  const now=Math.floor(Date.now()/1000);
+  const counter=Math.floor(now/30);
+  const msg=intToBytes(counter);
+  const hmac=await hmacSha1(key,msg);
+  const code=dynamicTruncate(hmac)%1e6;
+  const remain=30-(now%30);
+  return {code:String(code).padStart(6,"0"),remain};
+}
+function clearTimers(){for(const t of timers)clearInterval(t);timers=[];}
 
-        <!-- Nút tải lại trang -->
-        <div class="mb-8">
-            <button id="reload-btn" onclick="handleReload()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.98] text-white font-semibold text-sm shadow-lg shadow-blue-600/25 transition-all cursor-pointer">
-                <svg id="reload-icon" class="w-4 h-4 transition-transform duration-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-                </svg>
-                <span>Kiểm tra & Tải lại trang</span>
-            </button>
-        </div>
+$('secret').addEventListener('input',async()=>{
+  clearTimers();
+  const lines=$('secret').value.trim().split('\n').filter(Boolean);
+  results.innerHTML='';
+  if(!lines.length){results.style.display='none';return;}
+  results.style.display='block';
+  for(const line of lines){
+    const row=document.createElement('div');row.className='result-item';
+    const key=document.createElement('div');key.className='key-box';key.textContent=line;
+    const time=document.createElement('div');time.className='time-box';
+    const clock=document.createElement('span');clock.textContent='🕒';
+    const span=document.createElement('span');time.append(clock,span);
+    const code=document.createElement('div');code.className='code-value';
+    const copy=document.createElement('button');copy.className='copy-btn';copy.textContent='Copy';
+    copy.onclick=()=>{navigator.clipboard.writeText(code.textContent);copy.classList.add('copied');copy.textContent='Đã Copy';setTimeout(()=>{copy.classList.remove('copied');copy.textContent='Copy';},1500);};
+    row.append(key,time,code,copy);results.append(row);
 
-        <!-- Đường kẻ phân cách -->
-        <div class="border-t border-slate-100 pt-6">
-            <p class="text-xs text-slate-500 mb-3">Cần hỗ trợ khẩn cấp? Liên hệ đội ngũ kỹ thuật của chúng tôi:</p>
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 text-sm font-medium text-slate-700">
-                <!-- Email -->
-                <a href="mailto:hotro@tenmiencuaban.vn" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg hover:bg-slate-100 text-slate-700 hover:text-blue-600 transition-colors">
-                    <svg class="w-4 h-4 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                    </svg>
-                    <span>hotro@tenmiencuaban.vn</span>
-                </a>
-                
-                <!-- Hotline -->
-                <a href="tel:19001234" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg hover:bg-slate-100 text-slate-700 hover:text-blue-600 transition-colors">
-                    <svg class="w-4 h-4 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                    </svg>
-                    <span>1900 1234 (24/7)</span>
-                </a>
-            </div>
-        </div>
-    </main>
-
-    <!-- Footer bản quyền nhỏ gọn -->
-    <footer class="mt-6 text-center text-xs text-slate-400">
-        &copy; <span id="current-year"></span> Hệ thống dịch vụ trực tuyến. Bảo lưu mọi quyền.
-    </footer>
-
-    <!-- ==========================================
-         CẤU HÌNH JAVASCRIPT (DỄ DÀNG TÙY CHỈNH)
-         ========================================== -->
-    <script>
-        /**
-         * CẤU HÌNH BẢO TRÌ:
-         * Bạn có thể chỉnh sửa các thông số bên dưới theo nhu cầu thực tế.
-         */
-        const MAINTENANCE_CONFIG = {
-            // Cách 1: Đặt mốc thời gian kết thúc cố định (Định dạng ISO: 'YYYY-MM-DDTHH:mm:ss')
-            // Ví dụ: '2026-11-18T12:00:00'
-            // Nếu để null, hệ thống sẽ dùng Cách 2 (đếm ngược theo số phút bên dưới).
-            targetEndTime: null,
-
-            // Cách 2: Đếm ngược bao nhiêu phút tính từ lúc người dùng mở trang (Mặc định: 150 phút = 2 giờ 30 phút)
-            fallbackMinutes: 150,
-
-            // Phần trăm tiến độ hoàn thành hiển thị trên thanh Progress Bar (0 - 100)
-            progressPercent: 75,
-
-            // Mô tả bước kỹ thuật hiện tại
-            currentStepText: "Đang đồng bộ dữ liệu và kiểm tra bảo mật hệ thống..."
-        };
-
-        // Cập nhật năm hiện tại ở footer
-        document.getElementById('current-year').textContent = new Date().getFullYear();
-
-        // Khởi tạo thanh tiến trình từ cấu hình
-        function initProgress() {
-            const clampedPercent = Math.max(0, Math.min(100, MAINTENANCE_CONFIG.progressPercent));
-            document.getElementById('progress-bar').style.width = clampedPercent + '%';
-            document.getElementById('progress-text').textContent = clampedPercent + '%';
-            document.querySelector('#status-step span').textContent = MAINTENANCE_CONFIG.currentStepText;
-        }
-
-        // Khởi tạo đồng hồ đếm ngược
-        function initCountdown() {
-            let endTime;
-
-            if (MAINTENANCE_CONFIG.targetEndTime) {
-                endTime = new Date(MAINTENANCE_CONFIG.targetEndTime).getTime();
-            } else {
-                // Lưu mốc thời gian vào sessionStorage để khi F5 không bị reset lại từ đầu
-                const savedEndTime = sessionStorage.getItem('maintenance_end_time');
-                if (savedEndTime && parseInt(savedEndTime, 10) > Date.now()) {
-                    endTime = parseInt(savedEndTime, 10);
-                } else {
-                    endTime = Date.now() + MAINTENANCE_CONFIG.fallbackMinutes * 60 * 1000;
-                    sessionStorage.setItem('maintenance_end_time', endTime.toString());
-                }
-            }
-
-            const elDays = document.getElementById('cd-days');
-            const elHours = document.getElementById('cd-hours');
-            const elMinutes = document.getElementById('cd-minutes');
-            const elSeconds = document.getElementById('cd-seconds');
-            const container = document.getElementById('countdown-container');
-            const finishedBanner = document.getElementById('countdown-finished');
-
-            function formatNumber(num) {
-                return num < 10 ? '0' + num : num;
-            }
-
-            function updateTimer() {
-                const now = Date.now();
-                const distance = endTime - now;
-
-                if (distance <= 0) {
-                    clearInterval(timerInterval);
-                    container.classList.add('hidden');
-                    finishedBanner.classList.remove('hidden');
-                    document.getElementById('progress-bar').style.width = '100%';
-                    document.getElementById('progress-text').textContent = '100%';
-                    return;
-                }
-
-                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-                elDays.textContent = formatNumber(days);
-                elHours.textContent = formatNumber(hours);
-                elMinutes.textContent = formatNumber(minutes);
-                elSeconds.textContent = formatNumber(seconds);
-            }
-
-            updateTimer(); // Chạy ngay lần đầu để tránh độ trễ 1 giây
-            const timerInterval = setInterval(updateTimer, 1000);
-        }
-
-        // Xử lý nút tải lại trang với hiệu ứng xoay icon mượt mà
-        function handleReload() {
-            const icon = document.getElementById('reload-icon');
-            const btnText = document.querySelector('#reload-btn span');
-            icon.classList.add('animate-spin');
-            btnText.textContent = 'Đang kiểm tra kết nối...';
-            
-            setTimeout(() => {
-                window.location.reload();
-            }, 500);
-        }
-
-        // Chạy khởi tạo khi tải xong DOM
-        document.addEventListener('DOMContentLoaded', () => {
-            initProgress();
-            initCountdown();
-        });
-    </script>
+    async function update(){
+      try{
+        const {code:c,remain}=await generateTOTP(line);
+        code.textContent=c;
+        span.textContent=remain+'s';
+      }catch{
+        code.textContent='xxxxxx';
+        span.textContent='—';
+      }
+    }
+    update();
+    timers.push(setInterval(update,1000));
+  }
+});
+</script>
 </body>
 </html>
